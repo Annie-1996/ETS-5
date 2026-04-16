@@ -15,19 +15,20 @@ window.EXAM_DATA = {
         " directing ",
         " post-production. ",
         " innovations—",
-        " as digital effects and streaming platforms—have significantly altered both how content is produced and how audiences engage with it. Studying film offers insights into narrative structure, visual storytelling, and the broader social impact of media. It also involves examining genres, audience responses, and the economic forces behind production."
+        " as digital effects and streaming platforms—have significantly altered both how content is produced and how audiences engage with it. Studying film offers insights into narrative structure, visual storytelling, and the broader social impact of media.",
+        " It also involves examining genres, audience responses, and the economic forces behind production."
       ],
       blanks: [
-        { prefix: "T",      suffix: "",    ans: "he"      },
-        { prefix: "encom",  suffix: "",    ans: "passes"  },
-        { prefix: "ra",     suffix: "",    ans: "nge"     },
-        { prefix: "arti",   suffix: "",    ans: "stic"    },
-        { prefix: "tech",   suffix: "",    ans: "nical"   },
-        { prefix: "fr",     suffix: "",    ans: "om"      },
-        { prefix: "a",      suffix: "",    ans: "nd"      },
-        { prefix: "t",      suffix: "",    ans: "o"       },
-        { prefix: "Techno", suffix: "",    ans: "logical" },
-        { prefix: "su",     suffix: "",    ans: "ch"      }
+        { prefix: "T",      suffix: "he",      ans: "The"          },
+        { prefix: "encom",  suffix: "passes",  ans: "encompasses"  },
+        { prefix: "ra",     suffix: "nge",     ans: "range"        },
+        { prefix: "arti",   suffix: "stic",    ans: "artistic"     },
+        { prefix: "tech",   suffix: "nical",   ans: "technical"    },
+        { prefix: "fr",     suffix: "om",      ans: "from"         },
+        { prefix: "a",      suffix: "nd",      ans: "and"          },
+        { prefix: "t",      suffix: "o",       ans: "to"           },
+        { prefix: "Techno", suffix: "logical", ans: "Technological" },
+        { prefix: "su",     suffix: "ch",      ans: "such"         }
       ]
     },
     reading: {
@@ -80,19 +81,20 @@ window.EXAM_DATA = {
         " that ",
         " influenced ",
         " planet ",
-        " time. This field helps explain natural events such as earthquakes and volcanic eruptions and provides essential knowledge for managing natural resources and mitigating environmental risks. Understanding geological systems is also key to addressing sustainability challenges in a rapidly changing world."
+        " time. This field helps explain natural events such as earthquakes and volcanic eruptions and provides essential knowledge for managing natural resources and mitigating environmental risks.",
+        " Understanding geological systems is also key to addressing sustainability challenges in a rapidly changing world."
       ],
       blanks: [
-        { prefix: "inves",  suffix: "",    ans: "tigate"  },
-        { prefix: "compo",  suffix: "",    ans: "sition"  },
-        { prefix: "form",   suffix: "",    ans: "ation"   },
-        { prefix: "ro",     suffix: "",    ans: "cks"     },
-        { prefix: "mine",   suffix: "",    ans: "rals"    },
-        { prefix: "unc",    suffix: "",    ans: "over"    },
-        { prefix: "proc",   suffix: "",    ans: "esses"   },
-        { prefix: "ha",     suffix: "",    ans: "ve"      },
-        { prefix: "t",      suffix: "",    ans: "he"      },
-        { prefix: "ov",     suffix: "",    ans: "er"      }
+        { prefix: "inves",  suffix: "tigate",  ans: "investigate"  },
+        { prefix: "compo",  suffix: "sition",  ans: "composition"  },
+        { prefix: "form",   suffix: "ation",   ans: "formation"    },
+        { prefix: "ro",     suffix: "cks",     ans: "rocks"        },
+        { prefix: "mine",   suffix: "rals",    ans: "minerals"     },
+        { prefix: "unc",    suffix: "over",    ans: "uncover"      },
+        { prefix: "proc",   suffix: "esses",   ans: "processes"    },
+        { prefix: "ha",     suffix: "ve",      ans: "have"         },
+        { prefix: "t",      suffix: "he",      ans: "the"          },
+        { prefix: "ov",     suffix: "er",      ans: "over"         }
       ]
     },
     reading: {
