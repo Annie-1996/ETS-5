@@ -1340,6 +1340,84 @@ document.title='TOEFL iBT Practice Test '+_tn;
 renderIntro();
 var _el=document.getElementById('test-num-intro');
 if(_el)_el.textContent=_tn;
+
+// ===== DEV TOOL =====
+(function(){
+  var style=document.createElement('style');
+  style.textContent=`
+    #devtool{position:fixed;bottom:18px;right:18px;z-index:9999;font-family:'Segoe UI',Arial,sans-serif;font-size:13px;}
+    #devtool-toggle{background:#1e1e2e;color:#cdd6f4;border:none;border-radius:10px;padding:7px 13px;cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.05em;box-shadow:0 4px 16px rgba(0,0,0,.35);display:flex;align-items:center;gap:6px;}
+    #devtool-toggle:hover{background:#313244;}
+    #devtool-panel{background:#1e1e2e;border:1px solid #45475a;border-radius:12px;padding:12px;margin-bottom:8px;box-shadow:0 8px 28px rgba(0,0,0,.4);min-width:200px;display:none;}
+    #devtool-panel.open{display:block;}
+    .dt-label{color:#6c7086;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px;padding-bottom:5px;border-bottom:1px solid #313244;}
+    .dt-btn{display:block;width:100%;background:#313244;color:#cdd6f4;border:none;border-radius:7px;padding:7px 11px;margin-bottom:5px;cursor:pointer;text-align:left;font-size:12px;font-weight:600;transition:background .12s;}
+    .dt-btn:hover{background:#45475a;}
+    .dt-btn:last-child{margin-bottom:0;}
+    .dt-btn .dt-tag{float:right;font-size:10px;color:#6c7086;font-weight:400;}
+  `;
+  document.head.appendChild(style);
+
+  var html=`
+    <div id="devtool-panel">
+      <div class="dt-label">⚡ Dev Jump</div>
+      <button class="dt-btn" onclick="devJump('reading')">📖 Reading <span class="dt-tag">M1</span></button>
+      <button class="dt-btn" onclick="devJump('reading-m2')">📖 Reading <span class="dt-tag">M2</span></button>
+      <button class="dt-btn" onclick="devJump('listening')">🎧 Listening <span class="dt-tag">M1</span></button>
+      <button class="dt-btn" onclick="devJump('listening-m2')">🎧 Listening <span class="dt-tag">M2</span></button>
+      <button class="dt-btn" onclick="devJump('writing')">✍️ Writing</button>
+      <button class="dt-btn" onclick="devJump('speaking')">🎤 Speaking</button>
+      <button class="dt-btn" onclick="devJump('result')" style="border-top:1px solid #313244;margin-top:5px;padding-top:10px;">🏆 Result</button>
+    </div>
+    <button id="devtool-toggle" onclick="document.getElementById('devtool-panel').classList.toggle('open')">
+      ⚙ DEV
+    </button>
+  `;
+
+  var wrap=document.createElement('div');
+  wrap.id='devtool';
+  wrap.innerHTML=html;
+  document.body.appendChild(wrap);
+
+  window.devJump=function(target){
+    document.getElementById('devtool-panel').classList.remove('open');
+    stopQTimer&&stopQTimer();stopTimer&&stopTimer();
+    S.done=false;
+    $('tbar')&&($('tbar').style.display='flex');
+    $('tup')&&($('tup').style.display='none');
+    if(target==='reading'){
+      S.screen='r';S.module=1;S.mPart=1;S.tIdx=0;
+      startTimer('m1');
+      if(isETS) renderReadingETS(); else {S.rPart=1;startTimer('r');renderReading();}
+    } else if(target==='reading-m2'){
+      S.screen='r';S.module=2;S.mPart=1;S.tIdx=0;
+      startTimer('m2');renderReadingETS();
+    } else if(target==='writing'){
+      S.screen='w';S.wPart=1;S.wQIdx=0;
+      $('slbl')&&($('slbl').textContent='Writing Section');
+      startTimer('w1');renderWriting();
+    } else if(target==='listening'){
+      S.screen='l';S.lModule=1;S.lSecIdx=0;S.lQIdx=0;S.lPhase='listen';
+      $('slbl')&&($('slbl').textContent='Listening Section');
+      $('plbl')&&($('plbl').textContent='Module 1 of 2');
+      startTimer('l1');renderListening();
+    } else if(target==='listening-m2'){
+      S.screen='l';S.lModule=2;S.lSecIdx=0;S.lQIdx=0;S.lPhase='listen';
+      $('slbl')&&($('slbl').textContent='Listening Section');
+      $('plbl')&&($('plbl').textContent='Module 2 of 2');
+      startTimer('l2');renderListening();
+    } else if(target==='speaking'){
+      S.screen='sp';S.spPart=1;S.spQIdx=0;
+      $('slbl')&&($('slbl').textContent='Speaking Section');
+      $('plbl')&&($('plbl').textContent='Part 1 — Listen and Repeat');
+      startTimer('sp');renderSpeaking();
+    } else if(target==='result'){
+      S.screen='res';S.done=true;
+      $('tbar')&&($('tbar').style.display='none');
+      renderResults();autoScoreSequential&&autoScoreSequential();
+    }
+  };
+})();
 </script>
 </body>
 </html>
