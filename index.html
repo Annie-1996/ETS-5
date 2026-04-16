@@ -1082,7 +1082,7 @@ function toflW(w1ok,w2sc,w3sc){
   for(var k=0;k<parts.length;k++){sum+=parts[k]*weights[k];wtot+=weights[k];}
   return Math.round(sum/wtot*6*2)/2;
 }
-function toflTotal(r,w){return Math.round((r+w)/2*2)/2;}
+function toflTotal(r,l,w){return Math.round((r+l+w)/3*2)/2;}
 function scoreColor(v){return v>=5?'var(--ok)':v>=3.5?'var(--pri)':'var(--err)';}
 function fmtScore(v){return Number(v).toFixed(1);}
 
@@ -1106,13 +1106,13 @@ function renderResults(){
     return b.map(function(wi){return ord[wi];}).join(' ').toLowerCase().trim()===D.w1[qi].ans.toLowerCase().trim();
   }).length;
   var w2raw=S.w2sc?S.w2sc.score:null, w3raw=S.w3sc?S.w3sc.score:null;
-  var rT=toflR(r1ok,r2ok,r3ok), wT=toflW(w1ok,S.w2sc,S.w3sc), wFull=!!S.w2sc&&!!S.w3sc, tT=toflTotal(rT,wT);
   // Listening scores
   var l1ok=0,l2ok=0;
   if(D.l1)D.l1.sections.forEach(function(sec){sec.qs.forEach(function(q,j){if(S.l1ans[sec.qStart+j]===q.ans)l1ok++;});});
   if(D.l2)D.l2.sections.forEach(function(sec){sec.qs.forEach(function(q,j){if(S.l2ans[sec.qStart+j]===q.ans)l2ok++;});});
   var lTot=l1ok+l2ok,lTotal=18+16;
   var lT=Math.round(lTot/lTotal*6*2)/2;
+  var rT=toflR(r1ok,r2ok,r3ok), wT=toflW(w1ok,S.w2sc,S.w3sc), wFull=!!S.w2sc&&!!S.w3sc, tT=toflTotal(rT,lT,wT);
   var spinnerSm='<span class="spin" style="width:14px;height:14px;border-width:2px;"></span>';
 
   // ── Reading review ──
@@ -1278,7 +1278,7 @@ function renderResults(){
     +'<div style="font-size:.82em;color:var(--gray);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">TOEFL Practice Test '+_tn+' &middot; Score Report</div>'
     +'<div style="font-size:.72em;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--gray);margin-bottom:4px;">Total Score</div>'
     +'<div style="margin-bottom:4px;">'+totalDisp+'</div>'
-    +'<div style="font-size:.8em;color:var(--gray);margin-top:2px;">(Reading + Writing average, converted to TOEFL 0–6 scale)</div>'
+    +'<div style="font-size:.8em;color:var(--gray);margin-top:2px;">(Reading + Listening + Writing average, converted to TOEFL 0–6 scale)</div>'
     +'</div>'
     +'<div class="res-grid" style="margin-bottom:22px;grid-template-columns:repeat(3,1fr);">'+rCard+lCard+wCardManual+'</div>'
     +'<div style="text-align:center;margin-bottom:28px;"><button class="btn btn-pri" style="font-size:.9em;padding:10px 28px;" onclick="location.reload()">&#8635; Start a New Test</button></div>'
